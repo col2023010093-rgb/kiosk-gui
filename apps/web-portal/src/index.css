@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss" source(none);
+@source "../src";
+@source "../../../packages/shared/src";
+@source "../index.html";
+
+/* Same colour tokens as the kiosk so the shared components look identical. */
+@theme {
+  --color-bg: #F5F9FA;
+  --color-ink: #0B2430;
+  --color-muted: #5E7A83;
+  --color-faint: #90A7AD;
+  --color-line: #E2E8F0;
+  --color-sidebar: #0F172A;
+
+  --color-primary: #0F766E;
+  --color-primary-deep: #115E59;
+  --color-primary-hover: #115E59;
+  --color-primary-tint: #CCFBF1;
+
+  --color-app: #F2FAF9;
+  --color-pulse: #2DD4BF;
+
+  --color-accent: #14B8A6;
+  --color-accent-deep: #0D9488;
+  --color-accent-tint: #CCFBF1;
+
+  --color-good: #0E9C6C;
+  --color-good-tint: #E7F7F0;
+  --color-success: #0E9C6C;
+  --color-warn: #C77A15;
+  --color-warn-tint: #FBF1E2;
+  --color-bad: #C7482F;
+  --color-bad-tint: #FBEAE6;
+  --color-danger: #C7482F;
+
+  --font-sans: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+body {
+  @apply bg-bg text-ink font-sans;
+}
