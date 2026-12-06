@@ -2,8 +2,11 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider, ProtectedRoute, ROLE_HOME_ROUTE, useAuth } from "@generick/shared";
 import PortalLayout from "./layouts/PortalLayout";
 import Login from "./pages/Login";
-import PortalPlaceholder from "./pages/PortalPlaceholder";
 import ComingSoon from "./pages/ComingSoon";
+import PatientHome from "./pages/patient/PatientHome";
+import HealthRecords from "./pages/patient/HealthRecords";
+import PatientProfile from "./pages/patient/Profile";
+import MyBarcode from "./pages/patient/MyBarcode";
 import Patients from "./pages/staff/Patients";
 import RegisterPatient from "./pages/staff/RegisterPatient";
 import Measurements from "./pages/staff/Measurements";
@@ -27,10 +30,15 @@ export default function App() {
             path="/dashboard"
             element={
               <ProtectedRoute allowedRoles={["user"]}>
-                <PortalPlaceholder title="Patient portal" note="Your screening results and history will appear here." />
+                <PortalLayout />
               </ProtectedRoute>
             }
-          />
+          >
+            <Route index element={<PatientHome />} />
+            <Route path="records" element={<HealthRecords />} />
+            <Route path="profile" element={<PatientProfile />} />
+            <Route path="my-barcode" element={<MyBarcode />} />
+          </Route>
 
           <Route
             path="/staff"

@@ -2,7 +2,8 @@ import { Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "@generick/shared";
 import Sidebar from "../components/Sidebar";
 
-// Shared frame for the staff and admin portals: sidebar + sign-out + page area.
+// Shared frame for the patient, staff and admin portals: sidebar + sign-out + page area.
+// The sidebar and header are hidden when printing.
 export default function PortalLayout() {
   const { logout } = useAuth();
   const navigate = useNavigate();
@@ -14,9 +15,11 @@ export default function PortalLayout() {
 
   return (
     <div className="flex min-h-screen bg-app text-ink">
-      <Sidebar />
+      <div className="flex print:hidden">
+        <Sidebar />
+      </div>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex justify-end border-b border-line bg-white px-8 py-3">
+        <header className="flex justify-end border-b border-line bg-white px-8 py-3 print:hidden">
           <button
             type="button"
             onClick={handleLogout}

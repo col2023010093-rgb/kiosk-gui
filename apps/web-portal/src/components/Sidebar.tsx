@@ -3,7 +3,6 @@ import {
 	LayoutDashboard,
 	FileText,
 	HeartPulse,
-	History,
 	UserCircle,
 	Users,
 	UserPlus,
@@ -29,8 +28,6 @@ const NAV_BY_ROLE: Record<UserRole, NavItem[]> = {
 		{ label: "Dashboard", to: "/dashboard", icon: LayoutDashboard, end: true },
 		{ label: "My Barcode", to: "/dashboard/my-barcode", icon: ScanLine },
 		{ label: "Health Records", to: "/dashboard/records", icon: FileText },
-		{ label: "Recommendations", to: "/dashboard/recommendations", icon: HeartPulse },
-		{ label: "History", to: "/dashboard/history", icon: History },
 		{ label: "Profile", to: "/dashboard/profile", icon: UserCircle },
 	],
 	clinic_staff: [
